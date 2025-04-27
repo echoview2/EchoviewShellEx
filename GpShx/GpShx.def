@@ -1,0 +1,9 @@
+;GpShx.def : Declares the module parameters for the DLL.
+
+LIBRARY      GpShx
+
+EXPORTS
+    DllRegisterServer          PRIVATE;
+    DllUnregisterServer        PRIVATE;
+    DllCanUnloadNow            PRIVATE;DLL unloading
+    DllGetClassObject          PRIVATE;Component object model

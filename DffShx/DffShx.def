@@ -1,0 +1,10 @@
+;DffShx.def : Declares the module parameters for the DLL.
+
+; 警告抑止のためコメント
+;LIBRARY      DffShxExt
+
+EXPORTS
+    DllRegisterServer          PRIVATE;
+    DllUnregisterServer        PRIVATE;
+    DllCanUnloadNow            PRIVATE;DLL unloading
+    DllGetClassObject          PRIVATE;Component object model
