@@ -1,0 +1,38 @@
+name: Create Release
+
+on:
+  push:
+    # Sequence of patterns matched against refs/tags
+    tags:
+      - 'v*' # Push events to matching v*, i.e. v1.0, v20.15.10
+
+permissions:
+  contents: write
+  
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build solution
+        run: msbuild EchoviewShellEx.sln /p:Configuration=Release /p:Platform=x64
+
+      - name: Setup devenv Path
+        run: echo 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      
+      - name: Build MSI
+        run: devenv EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
+
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v2.2.2
+        with:
+          files: |
+            LICENSE
+            ./EchoviewShellEx/Release/EchoviewShellEx.msi
+          generate_release_notes: true
