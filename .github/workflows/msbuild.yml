@@ -23,6 +23,7 @@ jobs:
       shell: powershell
       run: |
         $path = 'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE'
+        echo $path
         devenv EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
 
     - name: Upload MSI artifact
