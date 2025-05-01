@@ -24,7 +24,7 @@ jobs:
       run: |
         $path = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE'
         dir $path
-        devenv EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
+        'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\devenv' EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
 
     - name: Upload MSI artifact
       uses: actions/upload-artifact@v4.6.2
