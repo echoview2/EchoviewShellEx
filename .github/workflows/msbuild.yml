@@ -1,0 +1,30 @@
+name: Build MSI Package
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Build solution
+      run: msbuild EchoviewShellEx.sln /p:Configuration=Release /p:Platform=x64
+
+    - name: Build MSI
+      run: |
+        "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\devenv" EchoviewShellEx.sln /build "Release" /project EchoviewShellEx\EchoviewShellEx.vdproj
+
+    - name: Upload MSI artifact
+      uses: actions/upload-artifact@v4.6.2
+      with:
+        name: msi-package
+        path: Setup/Release/*.msi
