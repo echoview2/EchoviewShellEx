@@ -20,7 +20,10 @@ jobs:
       run: msbuild EchoviewShellEx.sln /p:Configuration=Release /p:Platform=x64
 
     - name: Build MSI
-      run: "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\devenv.exe EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj"
+      shell: powershell
+      run: |
+        $path = "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE"
+        devenv EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
 
     - name: Upload MSI artifact
       uses: actions/upload-artifact@v4.6.2
