@@ -137,9 +137,14 @@ DffShxと同じく日付のフォーマットはレジストリに `%Y-%m-%d` �
 * [x] ソースコードの整理: 重複コード/ファイルを削除
 * [x] インストーラへの各エクステンションのプロジェクトを統合
 * [ ] コード署名(証明書発行料金が安ければ)
-* [ ] ライセンスの決定(Apache?)
+* [x] ライセンスの決定(Apache?)
+* [ ] GitHub Actions を使ったCI/CD
 
 できれば...
 * [ ] ちょこまかとした改善(ファイル名のソートとか)
 * [ ] レジストリカスタマイズのアプリケーションの作成
 
+## 参考資料
+* [runner-images/images/windows/Windows2022-Readme.md](https://github.com/actions/runner-images/blob/5a88360f2a860a404b3aa18a4346443b4ab4bf3b/images/windows/Windows2022-Readme.md)
+* [実行時ファイルのパスを設定する方法](https://stackoverflow.com/questions/60169752/how-to-update-the-path-in-a-github-action-workflow-file-for-a-windows-latest-hos)
+* [GitHub Actions でビルド時に環境変数を設定する方法](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions#environment-files)
