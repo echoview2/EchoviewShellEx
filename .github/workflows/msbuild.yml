@@ -22,7 +22,7 @@ jobs:
     - name: Build MSI
       shell: powershell
       run: |
-        $path = 'C:\Program Files\Microsoft Visual Studio\2022'
+        $path = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE'
         dir $path
         devenv EchoviewShellEx.sln /build Release /project EchoviewShellEx\\EchoviewShellEx.vdproj
 
