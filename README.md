@@ -1,5 +1,7 @@
 # ファイル操作用 Shell Extension
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/echoview2/EchoviewShellEx)
+
 ## 開発のきっかけ
 
 20年ほど前, 1990年代とある製品のために, 「エクスプローラーからファイルを選んで暗号化する」機能を実装することになりました。
